@@ -1,9 +1,21 @@
 ---
 const year = new Date().getFullYear();
+const groups = [
+  { title: 'Institucional', links: [['Sobre nós','/sobre/'], ['Metodologia','/#metodologia'], ['Projetos','/projetos/'], ['Escritório virtual','/escritorio-virtual/']] },
+  { title: 'Soluções', links: [['Desenvolvimento web','/servicos/websites/'], ['Software sob medida','/servicos/software/'], ['QA & Testing','/servicos/qa-testing/'], ['Cibersegurança','/servicos/ciberseguranca/'], ['IA & Automação','/servicos/inteligencia-artificial/'], ['Aplicativos','/servicos/aplicativos/']] },
+  { title: 'Atendimento', links: [['Solicitar orçamento','/contato/#orcamento'], ['Contato','/contato/'], ['Perguntas frequentes','/faq/'], ['Privacidade','/privacidade/']] },
+];
 ---
 <footer class="site-footer">
-  <div class="wrap footer-slim">
-    <div class="footer-brand"><img src="/images/branding/engrenagem-circuitos.webp" width="55" height="44" alt="" loading="lazy" /><div><strong><span>CODE</span> SHIELD</strong><small>SEGURANÇA & TECNOLOGIA</small></div></div>
-    <div class="footer-meta"><span>© {year} Code Shield</span><span>Desenvolvido com atenção ao detalhe.</span></div>
+  <div class="wrap">
+    <div class="footer-corporate">
+      <div class="footer-company">
+        <div class="footer-brand"><img src="/images/branding/engrenagem-circuitos.webp" width="55" height="44" alt="" loading="lazy" /><div><strong><span>CODE</span> SHIELD</strong><small>SEGURANÇA & TECNOLOGIA</small></div></div>
+        <p>Digital Engineering & Security.</p>
+        <a href="mailto:lucas.alencar@code-shield.com">lucas.alencar@code-shield.com</a>
+      </div>
+      {groups.map(group => <nav aria-label={group.title}><h2>{group.title}</h2><ul>{group.links.map(([label, url]) => <li><a href={url}>{label}</a></li>)}</ul></nav>)}
+    </div>
+    <div class="footer-slim footer-bottom"><span>© {year} Code Shield</span><a href="/privacidade/">Política de privacidade</a><span>Desenvolvido com atenção ao detalhe.</span></div>
   </div>
 </footer>

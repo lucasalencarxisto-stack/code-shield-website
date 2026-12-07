@@ -1,0 +1,25 @@
+---
+const stages = [
+  ['Discovery', 'Entendemos objetivos, requisitos e o contexto do negócio.'],
+  ['Planning', 'Definimos escopo, arquitetura, prioridades e cronograma.'],
+  ['Development', 'Criamos interfaces e implementamos a solução.'],
+  ['Quality Assurance', 'Validamos funcionalidades, usabilidade e regressões conforme o escopo.'],
+  ['Security Review', 'Revisamos riscos e controles de segurança previstos no projeto.'],
+  ['Deployment', 'Publicamos a solução e entregamos as orientações acordadas.'],
+  ['Maintenance', 'Planejamos suporte e evolução conforme a contratação.'],
+];
+---
+<section class="section institutional-section" aria-labelledby="methodology-title" id="metodologia">
+  <div class="wrap">
+    <div class="section-heading">
+      <span class="section-label">04 / DEVELOPMENT LIFECYCLE</span>
+      <h2 class="section-title" id="methodology-title">Da ideia à <span class="gradient-text">entrega.</span></h2>
+      <p class="section-description">Etapas de trabalho adaptadas ao escopo de cada projeto, com qualidade e segurança desde o início.</p>
+    </div>
+    <ol class="methodology-grid">
+      {stages.map(([name, description], i) => (
+        <li class="detail-panel"><span class="section-label">{String(i+1).padStart(2,'0')} // ETAPA</span><h3>{name}</h3><p>{description}</p></li>
+      ))}
+    </ol>
+  </div>
+</section>
