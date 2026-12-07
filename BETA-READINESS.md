@@ -7,7 +7,7 @@ Este PR altera somente o site institucional. O escritório continua com o rótul
 - [x] Build Astro estático (14 rotas).
 - [x] Verificação de links, assets e âncoras (485 referências, zero erros).
 - [x] Audit das dependências de produção: Astro e Undici atualizados pelo npm audit fix sem --force, zero vulnerabilidades reportadas naquela execução.
-- [ ] Executar scripts/verify-corporate-browser.py com Chromium disponível (teste local com dados fictícios, sem envio externo).
+- [x] Smoke test local Chromium em 320, 768 e 1440 px: FAQ por teclado, menu, formulário e layout sem overflow horizontal. Dados fictícios e requisições externas bloqueadas. Um BrokenPipe do servidor local ao fechar a conexão não impediu a execução (exit 0).
 - [ ] Revisar visual e textos em Chrome/Edge e celular.
 - [ ] Confirmar o aviso de privacidade com o inventário real de hospedagem, logs, retenção, identidade jurídica do controlador e tratamento no escritório. Não representa certificação de conformidade.
 
