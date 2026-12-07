@@ -244,3 +244,5 @@
     border-radius: 9px;
   }
 }
+
+.nav-drawer { overflow-y: auto; }

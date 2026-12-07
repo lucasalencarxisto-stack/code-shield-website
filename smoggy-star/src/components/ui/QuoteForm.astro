@@ -1,0 +1,51 @@
+<section id="orcamento" class="detail-panel quote-form" aria-labelledby="quote-title">
+  <span class="section-label">COMERCIAL // BRIEFING</span>
+  <h2 id="quote-title">Solicite um orçamento</h2>
+  <p>Preencha um breve briefing para iniciar a conversa. Nenhum pagamento ou compromisso será solicitado nesta etapa.</p>
+  <form id="quote-form" hidden>
+    <div class="quote-grid">
+      <label class="quote-field">Nome <input id="quote-name" required maxlength="100" autocomplete="name" /></label>
+      <label class="quote-field">Empresa (opcional) <input id="quote-company" maxlength="120" autocomplete="organization" /></label>
+      <label class="quote-field">E-mail (opcional) <input id="quote-email" type="email" maxlength="160" autocomplete="email" /></label>
+      <label class="quote-field">Serviço <select id="quote-service" required>
+        <option value="">Selecione um serviço</option>
+        <option>Websites & Landing Pages</option><option>Software sob medida</option><option>Aplicativos & PWAs</option><option>QA & Testing</option><option>Cibersegurança</option><option>IA & Automação</option><option>Outro / Ainda não sei</option>
+      </select></label>
+      <label class="quote-field quote-full">Conte sobre seu projeto <textarea id="quote-description" required maxlength="1000" placeholder="Objetivo, funcionalidades desejadas e prazo estimado."></textarea></label>
+      <label class="quote-field quote-full">Canal de envio <select id="quote-channel"><option value="whatsapp">WhatsApp comercial</option><option value="email">E-mail comercial</option></select></label>
+    </div>
+    <p>Ao continuar, os dados preenchidos serão encaminhados ao canal escolhido para você revisar e enviar a mensagem. Não inclua senhas ou dados confidenciais. Conheça nosso <a href="/privacidade/">aviso de privacidade</a>.</p>
+    <button class="btn btn-primary" type="submit">Preparar mensagem ↗</button>
+    <p id="quote-status" role="status" aria-live="polite"></p>
+  </form>
+<noscript><p>Para preparar um briefing pelo formulário, ative JavaScript. Você também pode entrar em contato pelos canais abaixo.</p></noscript>
+</section>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#quote-form');
+  const status = document.querySelector<HTMLElement>('#quote-status');
+  const value = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).value.trim();
+  if (form) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      if (!value('quote-name') || !value('quote-description')) {
+        if (status) status.textContent = 'Informe seu nome e uma descrição do projeto.';
+        return;
+      }
+      const message = [
+        'Olá, Code Shield! Gostaria de solicitar um orçamento.',
+        'Nome: ' + value('quote-name'),
+        'Empresa: ' + (value('quote-company') || 'Não informada'),
+        'E-mail: ' + (value('quote-email') || 'Não informado'),
+        'Serviço: ' + value('quote-service'),
+        'Projeto: ' + value('quote-description'),
+      ].join('\n');
+      const url = value('quote-channel') === 'email'
+        ? 'mailto:lucas.alencar@code-shield.com?subject=' + encodeURIComponent('Orçamento Code Shield') + '&body=' + encodeURIComponent(message)
+        : 'https://wa.me/5513996887824?text=' + encodeURIComponent(message);
+      if (status) status.textContent = 'Revise a mensagem no canal escolhido e confirme o envio por lá.';
+      window.location.assign(url);
+    });
+    form.removeAttribute('hidden');
+  }
+</script>

@@ -1,0 +1,23 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { faqs } from '../data/faqs';
+---
+<MainLayout title="Perguntas frequentes | Code Shield" description="Conheça os serviços, a contratação, os prazos e o escritório virtual da Code Shield.">
+  <section class="page-hero"><div class="wrap">
+    <div class="breadcrumb"><a href="/">Início</a><span>/</span><span>FAQ</span></div>
+    <span class="eyebrow"><span class="dot"></span> KNOWLEDGE CENTER</span>
+    <h1>Perguntas <span class="gradient-text">frequentes.</span></h1>
+    <p>Informação clara para que você conheça a Code Shield e tome decisões com segurança.</p>
+  </div></section>
+  <section class="section wrap" aria-label="Perguntas e respostas">
+    <div class="faq-list">
+      {faqs.map(({question, answer}, i) => (
+        <details class="faq-item" open={i === 0}>
+          <summary><span class="faq-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span>{question}</span><span class="faq-symbol" aria-hidden="true"></span></summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+    <div class="corporate-actions"><a class="btn btn-primary" href="/contato/#orcamento">Solicitar orçamento ↗</a><a class="btn btn-outline" href="/servicos/">Conhecer serviços</a></div>
+  </section>
+</MainLayout>
